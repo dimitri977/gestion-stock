@@ -1,0 +1,82 @@
+# Makefile pour MSYS2/MinGW64
+# Installation des dépendances:
+# pacman -S mingw-w64-x86_64-gtk4 mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-cairo
+
+CC = gcc
+CFLAGS = `pkg-config --cflags gtk4` -Wall -Wextra -O2
+LIBS = `pkg-config --libs gtk4` -lsqlite3 -lcairo -lpango-1.0 -lpangocairo-1.0
+LDFLAGS = -mwindows
+
+# Dossiers
+SRC_DIR = src
+BUILD_DIR = build
+
+# Fichiers source
+SOURCES = $(SRC_DIR)/main.c \
+          $(SRC_DIR)/auth.c \
+          $(SRC_DIR)/database.c \
+          $(SRC_DIR)/ui_login.c \
+          $(SRC_DIR)/ui_main.c \
+          $(SRC_DIR)/ui_products.c \
+          $(SRC_DIR)/ui_sales.c \
+          $(SRC_DIR)/pdf_invoice.c \
+          $(SRC_DIR)/init_data.c
+
+# Fichiers objets
+OBJECTS = $(BUILD_DIR)/main.o \
+          $(BUILD_DIR)/auth.o \
+          $(BUILD_DIR)/database.o \
+          $(BUILD_DIR)/ui_login.o \
+          $(BUILD_DIR)/ui_main.o \
+          $(BUILD_DIR)/ui_products.o \
+          $(BUILD_DIR)/ui_sales.o \
+          $(BUILD_DIR)/pdf_invoice.o \
+          $(BUILD_DIR)/init_data.o
+
+# Cible principale
+TARGET = $(BUILD_DIR)/GestionStock.exe
+
+# Règle par défaut
+all: $(TARGET)
+
+# Créer le dossier build
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+# Lier l'exécutable
+$(TARGET): $(BUILD_DIR) $(OBJECTS)
+	@echo "Liaison de l'exécutable..."
+	$(CC) $(OBJECTS) -o $(TARGET) $(LIBS) $(LDFLAGS)
+	@echo "Compilation réussie! Exécutable: $(TARGET)"
+
+# Compiler les fichiers objets
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@echo "Compilation de $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Nettoyer les fichiers compilés
+clean:
+	@echo "Nettoyage des fichiers compilés..."
+	rm -rf $(BUILD_DIR)
+
+# Exécuter l'application
+run: $(TARGET)
+	cd $(BUILD_DIR) && ./GestionStock.exe
+
+# Installer les dépendances (nécessite les droits administrateur)
+install-deps:
+	@echo "Installation des dépendances GTK4..."
+	pacman -S --needed mingw-w64-x86_64-gtk4 mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-cairo mingw-w64-x86_64-pango
+
+# Afficher l'aide
+help:
+	@echo "Makefile pour GestionStock (MSYS2/MinGW64)"
+	@echo ""
+	@echo "Cibles disponibles:"
+	@echo "  make              - Compiler l'application"
+	@echo "  make clean        - Nettoyer les fichiers compilés"
+	@echo "  make run          - Compiler et exécuter l'application"
+	@echo "  make install-deps - Installer les dépendances GTK4"
+	@echo "  make help         - Afficher cette aide"
+
+.PHONY: all clean run install-deps help

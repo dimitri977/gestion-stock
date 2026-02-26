@@ -1,0 +1,70 @@
+# depslib dependency file v1.0
+1760904192 source:c:\users\simod\documents\new folder\gestionstock\main.c
+	<stdio.h>
+	<stdlib.h>
+	"interface.h"
+	"utilisateurs.h"
+	"produits.h"
+	"ventes.h"
+	"stock.h"
+	"menus.h"
+
+1760904325 c:\users\simod\documents\new folder\gestionstock\interface.h
+	<windows.h>
+
+1760905559 c:\users\simod\documents\new folder\gestionstock\utilisateurs.h
+
+1760907203 c:\users\simod\documents\new folder\gestionstock\produits.h
+	"interface.h"
+
+1760904484 c:\users\simod\documents\new folder\gestionstock\ventes.h
+	"produits.h"
+
+1760904229 c:\users\simod\documents\new folder\gestionstock\stock.h
+	"produits.h"
+
+1760907115 source:c:\users\simod\documents\new folder\gestionstock\utilisateurs.c
+	"utilisateurs.h"
+	"interface.h"
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<conio.h>
+
+1760904334 source:c:\users\simod\documents\new folder\gestionstock\interface.c
+	"interface.h"
+	<stdio.h>
+	<conio.h>
+
+1760906642 source:c:\users\simod\documents\new folder\gestionstock\produits.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"interface.h"
+	"produits.h"
+
+1760904239 source:c:\users\simod\documents\new folder\gestionstock\stock.c
+	<stdio.h>
+	<stdlib.h>
+	"interface.h"
+	"stock.h"
+	"produits.h"
+
+1760905656 source:c:\users\simod\documents\new folder\gestionstock\ventes.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"interface.h"
+	"produits.h"
+	"ventes.h"
+
+1760904182 c:\users\simod\documents\new folder\gestionstock\menus.h
+
+1760646255 source:c:\users\simod\documents\new folder\gestionstock\menus.c
+	<stdio.h>
+	<stdlib.h>
+	"interface.h"
+	"produits.h"
+	"ventes.h"
+	"stock.h"
+	"utilisateurs.h"

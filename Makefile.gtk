@@ -1,0 +1,82 @@
+# Makefile for GestionStock GTK4 Application
+# For MSYS2 on Windows
+
+CC = gcc
+CFLAGS = -Wall -g -O2 `pkg-config --cflags gtk4 sqlite3 cairo cairo-pdf`
+LIBS = `pkg-config --libs gtk4 sqlite3 cairo cairo-pdf`
+
+# Source directory
+SRCDIR = src
+
+# Source files
+SOURCES = $(SRCDIR)/main.c \
+          $(SRCDIR)/database.c \
+          $(SRCDIR)/auth.c \
+          $(SRCDIR)/ui_login.c \
+          $(SRCDIR)/ui_main.c \
+          $(SRCDIR)/ui_products.c \
+          $(SRCDIR)/ui_sales.c \
+          $(SRCDIR)/pdf_invoice.c \
+          $(SRCDIR)/init_data.c
+
+# Object files
+OBJECTS = $(SOURCES:.c=.o)
+
+# Output executable
+TARGET = GestionStockGTK.exe
+
+# Default target
+all: $(TARGET)
+
+# Link
+$(TARGET): $(OBJECTS)
+	@echo "Linking $(TARGET)..."
+	$(CC) $(OBJECTS) -o $(TARGET) $(LIBS)
+	@echo "✓ Compilation terminée! Lancez ./$(TARGET) pour démarrer l'application"
+
+# Compile
+%.o: %.c
+	@echo "Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean
+clean:
+	@echo "Nettoyage des fichiers compilés..."
+	rm -f $(SRCDIR)/*.o $(TARGET)
+	@echo "✓ Nettoyage terminé"
+
+# Clean data (database and PDFs)
+clean-data:
+	@echo "Suppression de la base de données et des factures..."
+	rm -f *.db *.pdf
+	@echo "✓ Données supprimées"
+
+# Clean all
+clean-all: clean clean-data
+	@echo "✓ Nettoyage complet terminé"
+
+# Run
+run: $(TARGET)
+	@echo "Lancement de l'application..."
+	./$(TARGET)
+
+# Install dependencies (MSYS2)
+install-deps:
+	@echo "Installation des dépendances MSYS2..."
+	pacman -S --needed mingw-w64-x86_64-gtk4 mingw-w64-x86_64-sqlite3 mingw-w64-x86_64-cairo mingw-w64-x86_64-pkg-config mingw-w64-x86_64-gcc make
+	@echo "✓ Dépendances installées"
+
+# Help
+help:
+	@echo "Makefile pour GestionStock GTK4"
+	@echo ""
+	@echo "Commandes disponibles:"
+	@echo "  make              - Compiler l'application"
+	@echo "  make clean        - Supprimer les fichiers compilés"
+	@echo "  make clean-data   - Supprimer la base de données et les factures"
+	@echo "  make clean-all    - Nettoyage complet"
+	@echo "  make run          - Compiler et lancer l'application"
+	@echo "  make install-deps - Installer les dépendances MSYS2"
+	@echo "  make help         - Afficher cette aide"
+
+.PHONY: all clean clean-data clean-all run install-deps help
